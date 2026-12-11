@@ -69,24 +69,29 @@ const images = [
 
 const gallery = document.querySelector('.gallery');
 
-images.forEach(image => {
-  const { preview, original, description } = image;
+const markup = images
+  .map(
+    ({ preview, original, description }) => `
+      <li class="gallery-item">
+        <a
+          class="gallery-link"
+          href="${original}"
+          data-description="${description}"
+        >
+          <img
+            class="gallery-image"
+            src="${preview}"
+            alt="${description}"
+          />
+        </a>
+      </li>
+    `
+  )
+  .join('');
 
-  const markup = `
-    <li class="gallery-item">
-      <a class="gallery-link" href="${original}">
-        <img
-          class="gallery-image"
-          src="${preview}"
-          data-source="${original}"
-          alt="${description}"
-        />
-      </a>
-    </li>
-  `;
-  gallery.insertAdjacentHTML('beforeend', markup);
-});
+gallery.insertAdjacentHTML('beforeend', markup);
 
 const lightbox = GLightbox({
   selector: '.gallery-link',
+  loop: true,
 });
