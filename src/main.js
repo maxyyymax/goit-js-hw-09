@@ -2,6 +2,7 @@
 // Додаткові модулі створюй поруч у src/ і імпортуй їх сюди:
 //   import { something } from './something.js';
 
+import 'glightbox/dist/css/glightbox.min.css';
 import GLightbox from 'glightbox';
 
 const images = [
